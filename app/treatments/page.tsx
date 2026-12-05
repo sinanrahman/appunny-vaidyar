@@ -1,14 +1,11 @@
-import Treatments from "@/components/sections/Treatments";
+import TreatmentCatalogue from "@/components/sections/TreatmentCatalogue";
 
 export const metadata = {
   title: "Treatments | Appunni Vaidyar Parvathy",
-  description: "Care designed around you. Authentic detoxification and purification therapies to restore balance.",
+  description:
+    "Explore our traditional Ayurvedic treatment programs and specialised wellness therapies at Appunni Vaidyar Parvathy.",
 };
 
-export default function TreatmentsPage() { 
-  return (
-    <main className="min-h-screen pt-[100px] bg-warm">
-      <Treatments />
-    </main>
-  ); 
+export default function TreatmentsPage() {
+  return <TreatmentCatalogue />;
 }

@@ -1,9 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import StoryWrapper from "@/components/sections/StoryWrapper";
-import ProblemStory from "@/components/sections/ProblemStory";
-import TransformationSequence from "@/components/sections/TransformationSequence";
+import BestTreatments from "@/components/sections/BestTreatments";
 import Approach from "@/components/sections/Approach";
-
 
 import Gallery from "@/components/sections/Gallery";
 import GoogleTestimonials from "@/components/sections/GoogleTestimonials";
@@ -15,16 +13,13 @@ export default function Home() {
     <>
       <StoryWrapper>
         <Hero />
-        <ProblemStory />
-        <TransformationSequence />
+        <BestTreatments />
         <Approach />
       </StoryWrapper>
-
 
       <Gallery />
       <GoogleTestimonials />
       <JournalPreview />
-
     </>
   );
 }

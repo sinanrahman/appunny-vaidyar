@@ -79,14 +79,14 @@ export default function AppointmentForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <label htmlFor="name" className="font-secondary text-sm font-medium text-black/80">Full Name</label>
         <input
           id="name"
           {...register("name")}
           className={cn(
-            "h-12 px-4 rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
+            "h-10 px-3.5 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
             errors.name ? "border-red-500" : "border-black/10"
           )}
         />
@@ -100,7 +100,7 @@ export default function AppointmentForm() {
           type="tel"
           {...register("phone")}
           className={cn(
-            "h-12 px-4 rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
+            "h-10 px-3.5 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
             errors.phone ? "border-red-500" : "border-black/10"
           )}
         />
@@ -114,14 +114,14 @@ export default function AppointmentForm() {
           type="email"
           {...register("email")}
           className={cn(
-            "h-12 px-4 rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
+            "h-10 px-3.5 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
             errors.email ? "border-red-500" : "border-black/10"
           )}
         />
         {errors.email && <span className="text-red-500 text-xs">{errors.email.message}</span>}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1">
           <label htmlFor="date" className="font-secondary text-sm font-medium text-black/80">Preferred Date</label>
           <input
@@ -129,7 +129,7 @@ export default function AppointmentForm() {
             type="date"
             {...register("date")}
             className={cn(
-              "h-12 px-4 rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
+              "h-10 px-3.5 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow",
               errors.date ? "border-red-500" : "border-black/10"
             )}
           />
@@ -141,7 +141,7 @@ export default function AppointmentForm() {
           <select
             id="language"
             {...register("language")}
-            className="h-12 px-4 rounded-lg border border-black/10 bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
+            className="h-10 px-3.5 rounded-lg border border-black/10 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
           >
             <option value="English">English</option>
             <option value="Malayalam">Malayalam</option>
@@ -158,30 +158,30 @@ export default function AppointmentForm() {
           {...register("concern")}
           rows={3}
           className={cn(
-            "p-4 rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow resize-none",
+            "p-3.5 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow resize-none",
             errors.concern ? "border-red-500" : "border-black/10"
           )}
           placeholder="Briefly describe what you would like to consult about..."
         />
         {errors.concern && <span className="text-red-500 text-xs">{errors.concern.message}</span>}
-        <span className="text-black/40 text-xs mt-1">Please do not share sensitive medical records here.</span>
+        <span className="text-black/40 text-xs mt-0.5">Please do not share sensitive medical records here.</span>
       </div>
 
-      <div className="flex items-start gap-3 mt-2">
+      <div className="flex items-start gap-2.5 mt-1">
         <input
           id="consent"
           type="checkbox"
           {...register("consent")}
-          className="mt-1 w-5 h-5 rounded border-black/20 text-primary focus:ring-primary"
+          className="mt-1 w-4 h-4 rounded border-black/20 text-primary focus:ring-primary"
         />
-        <label htmlFor="consent" className="font-secondary text-sm text-black/70 leading-relaxed">
+        <label htmlFor="consent" className="font-secondary text-xs sm:text-sm text-black/70 leading-relaxed">
           I consent to being contacted regarding this appointment and acknowledge that this form does not establish a patient-practitioner relationship until a formal consultation.
         </label>
       </div>
       {errors.consent && <span className="text-red-500 text-xs">{errors.consent.message}</span>}
 
       {submitStatus === "error" && (
-        <div className="p-4 bg-red-50 text-red-600 rounded-lg text-sm">
+        <div className="p-3.5 bg-red-50 text-red-600 rounded-lg text-sm">
           Something went wrong. Please try again or contact us directly.
         </div>
       )}
@@ -189,7 +189,7 @@ export default function AppointmentForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-4 w-full h-14 rounded-full bg-primary text-warm font-secondary font-medium hover:bg-black transition-colors disabled:opacity-70 flex items-center justify-center"
+        className="mt-2 w-full h-11 rounded-full bg-primary text-warm font-secondary text-[0.9375rem] font-medium hover:bg-black transition-colors disabled:opacity-70 flex items-center justify-center"
       >
         {isSubmitting ? "Submitting..." : "Request Appointment"}
       </button>

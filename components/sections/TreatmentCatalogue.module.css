@@ -1,0 +1,52 @@
+.pageWrapper {
+  min-height: 100vh;
+  background-color: #f7f6ed;
+  padding: clamp(92px, 10vh, 112px) var(--page-gutter) clamp(52px, 6vw, 80px);
+  overflow-x: clip;
+}
+
+.carouselTrack {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.cardSlot {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .carouselTrack {
+    gap: 16px;
+  }
+
+  .cardSlot {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .carouselTrack {
+    gap: 18px;
+  }
+
+  .cardSlot {
+    flex: 0 0 calc((100% - 36px) / 3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .cardSlot {
+    flex: 0 0 calc((100% - 54px) / 4);
+  }
+}

@@ -19,7 +19,7 @@
 
 .followUpContent {
   position: relative;
-  padding-bottom: clamp(130px, 12vw, 190px);
+  padding-bottom: clamp(84px, 8vw, 120px);
 }
 
 .approachStoneLayer {

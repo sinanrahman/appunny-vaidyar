@@ -29,22 +29,22 @@ const journalPosts = [
 export default function JournalPreview() {
   return (
     <Section className="bg-warm">
-      <div className="max-w-[1600px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-12 md:mb-16 gap-4 md:gap-6">
+      <div className="max-w-[var(--content-max)] mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10 gap-3 md:gap-6">
           <Heading level={2}>From Our Healing Tradition.</Heading>
-          <Link href="/journal" className="font-secondary font-medium hover:opacity-70 transition-opacity">
+          <Link href="/journal" className="font-secondary text-sm md:text-[0.95rem] font-medium hover:opacity-70 transition-opacity">
             View All Articles
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {journalPosts.map((post, index) => (
             <Link 
               key={index} 
               href={`/journal/${post.slug}`}
-              className="group flex flex-col gap-6"
+              className="group flex flex-col gap-4"
             >
-              <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl bg-black/5">
+              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl bg-black/5">
                 <Image 
                   src={post.img} 
                   alt={post.title} 
@@ -54,10 +54,10 @@ export default function JournalPreview() {
                 />
               </div>
               <div>
-                <span className="type-label text-primary mb-3 block">
+                <span className="type-label text-primary mb-2 block">
                   {post.category}
                 </span>
-                <Heading level={4} className="group-hover:text-primary transition-colors min-h-[3em] md:min-h-[3.6em]">
+                <Heading level={4} className="group-hover:text-primary transition-colors">
                   {post.title}
                 </Heading>
               </div>

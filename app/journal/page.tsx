@@ -1,1 +1,9 @@
-export default function JournalPage() { return <div className="pt-32 px-[clamp(20px,4vw,72px)] text-center pb-32"><h1>Journal - Coming Soon</h1></div>; }
+export default function JournalPage() {
+  return (
+    <section className="bg-warm min-h-[60vh] pt-[108px] md:pt-[124px] pb-20 px-[var(--page-gutter)]">
+      <div className="max-w-[var(--content-max)] mx-auto">
+        <h1 className="type-display text-primary">Journal - Coming Soon</h1>
+      </div>
+    </section>
+  );
+}

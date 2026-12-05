@@ -12,7 +12,7 @@ const Section = forwardRef<HTMLElement, SectionProps>(
       <section
         ref={ref}
         className={cn(
-          "px-[var(--page-gutter)] py-20 md:py-32 w-full",
+          "px-[var(--page-gutter)] py-12 md:py-20 w-full",
           dark ? "bg-primary text-warm dark-section" : "bg-warm text-black",
           className
         )}

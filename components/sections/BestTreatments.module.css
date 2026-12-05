@@ -1,0 +1,118 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: #f5f3e8;
+  border-top: 1px solid rgba(5, 104, 57, 0.08);
+  padding: clamp(40px, 4.8vw, 68px) var(--page-gutter);
+  overflow-x: clip;
+}
+
+.carouselStage {
+  position: relative;
+  container-type: inline-size;
+}
+
+.carouselTrack {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.cardSlot {
+  flex: 0 0 78%;
+  scroll-snap-align: start;
+}
+
+.navArrow {
+  position: absolute;
+  top: 29.25cqw;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+
+.navArrowPrev {
+  left: -12px;
+}
+
+.navArrowNext {
+  right: -12px;
+}
+
+@media (min-width: 768px) {
+  .carouselTrack {
+    gap: 20px;
+  }
+
+  .cardSlot {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  .navArrow {
+    top: calc((100cqw - 20px) * 0.1875);
+    width: 32px;
+    height: 32px;
+  }
+
+  .navArrowPrev {
+    left: -26px;
+  }
+
+  .navArrowNext {
+    right: -26px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carouselTrack {
+    gap: 24px;
+  }
+
+  .cardSlot {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+
+  .navArrow {
+    top: calc((100cqw - 24px) * 0.1875);
+    width: 36px;
+    height: 36px;
+  }
+
+  .navArrowPrev {
+    left: -38px;
+  }
+
+  .navArrowNext {
+    right: -38px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .navArrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navArrowPrev {
+    left: -52px;
+  }
+
+  .navArrowNext {
+    right: -52px;
+  }
+}

@@ -10,7 +10,7 @@ export default function Container({
   return (
     <div
       className={cn(
-        "max-w-[1600px] mx-auto w-full",
+        "max-w-[var(--content-max)] mx-auto w-full",
         className
       )}
     >

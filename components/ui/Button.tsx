@@ -29,9 +29,9 @@ export default function Button({
   };
 
   const sizes = {
-    sm: "h-10 px-4 text-sm",
-    md: "h-12 px-6 text-base",
-    lg: "h-14 px-8 text-lg",
+    sm: "h-9 px-4 text-xs sm:text-sm",
+    md: "h-10 px-5 text-sm sm:text-[0.9375rem]",
+    lg: "h-11 px-6 text-[0.9375rem]",
   };
 
   const styles = cn(baseStyles, variants[variant], sizes[size], className);

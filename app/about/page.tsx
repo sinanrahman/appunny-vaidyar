@@ -7,8 +7,8 @@ export const metadata = {
 
 export default function AboutPage() { 
   return (
-    <main className="min-h-screen bg-primary pt-24 md:pt-32 pb-16">
+    <div className="min-h-screen bg-primary pt-16 md:pt-20 pb-10">
       <Heritage />
-    </main>
+    </div>
   ); 
 }

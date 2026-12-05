@@ -44,7 +44,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Pages that have a dark background at the top, requiring white text initially
-  const hasDarkHero = pathname === "/" || pathname === "/about" || pathname === "/contact";
+  const hasDarkHero = pathname === "/about" || pathname === "/contact";
   const shouldBeDarkText = !hasDarkHero || isScrolled;
 
   useEffect(() => {

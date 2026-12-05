@@ -78,41 +78,41 @@ export default function Approach() {
   }, []);
 
   return (
-    <Section ref={containerRef} className={`relative !py-0 w-full max-w-[1600px] mx-auto ${styles.approachSection}`}>
+    <Section ref={containerRef} className={`relative !py-0 w-full ${styles.approachSection}`}>
       <ApproachStone approachRef={containerRef} />
 
-      <div className={`flex flex-col md:flex-row w-full h-full relative ${styles.approachContent}`}>
+      <div className={`max-w-[var(--content-max)] mx-auto flex flex-col md:flex-row w-full h-full relative ${styles.approachContent}`}>
 
         {/* Left Column - Sticky on Desktop */}
         <div
           ref={leftColRef}
-          className="w-full md:w-5/12 h-auto md:h-[100svh] flex flex-col justify-center py-20 pr-0 md:pr-12 lg:pr-24"
+          className="w-full md:w-5/12 h-auto md:h-[82svh] flex flex-col justify-center py-10 md:py-16 pr-0 md:pr-10 lg:pr-14"
         >
-          <Heading level={2} className="mb-7 md:mb-9 max-w-[460px]">A Complete Approach to Healing.</Heading>
-          <p className="type-body-large text-black/80 max-w-[440px]">
+          <Heading level={2} className="mb-4 md:mb-5 max-w-[420px]">A Complete Approach to Healing.</Heading>
+          <p className="type-body-large text-black/80 max-w-[420px]">
             Every journey begins with attentive consultation. Care is then personalized through traditional therapies, natural preparations and practical guidance suited to the individual&apos;s condition and way of life.
           </p>
         </div>
 
         {/* Right Column - Scrolling Cards */}
-        <div ref={rightColRef} className="w-full md:w-7/12 flex flex-col gap-12 md:gap-16 py-10 md:py-32">
+        <div ref={rightColRef} className="w-full md:w-7/12 flex flex-col gap-8 md:gap-11 py-6 md:py-20">
           {features.map((feature, index) => (
             <div
               key={index}
               ref={(el) => { cardsRef.current[index] = el; }}
-              className="flex flex-col gap-6"
+              className="flex flex-col gap-4"
             >
-              <div className="relative w-full aspect-[4/3] md:aspect-[3/2] overflow-hidden rounded-2xl group">
+              <div className="relative w-full aspect-[16/10] max-h-[340px] overflow-hidden rounded-xl group">
                 <Image
                   src={feature.img}
                   alt={feature.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 45vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
               </div>
               <div className={index === 3 ? styles.followUpContent : ""}>
-                <Heading level={4} className="mb-2 md:mb-3">{feature.title}</Heading>
+                <Heading level={4} className="mb-1.5 md:mb-2">{feature.title}</Heading>
                 <p className="type-body text-black/70">{feature.desc}</p>
               </div>
             </div>
