@@ -1,0 +1,127 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: #f5f3e8;
+  border-top: 1px solid rgba(5, 104, 57, 0.08);
+  padding: clamp(44px, 5vw, 72px) var(--page-gutter);
+  overflow-x: clip;
+}
+
+.carouselFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .carouselFrame {
+    gap: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .carouselFrame {
+    gap: 20px;
+  }
+}
+
+.cardViewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 680px;
+  overflow: hidden;
+  display: grid;
+}
+
+.slideLayer {
+  grid-area: 1 / 1;
+  width: 100%;
+  will-change: opacity, transform;
+}
+
+.cardSurface {
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .cardSurface {
+    min-height: 164px;
+  }
+}
+
+.enterFromRight {
+  animation: testimonialEnterFromRight 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.exitToLeft {
+  animation: testimonialExitToLeft 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+.enterFromLeft {
+  animation: testimonialEnterFromLeft 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.exitToRight {
+  animation: testimonialExitToRight 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes testimonialEnterFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes testimonialExitToLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+}
+
+@keyframes testimonialEnterFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes testimonialExitToRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enterFromRight,
+  .exitToLeft,
+  .enterFromLeft,
+  .exitToRight {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ export interface CatalogueTreatment {
   id: string;
   slug: string;
   title: string;
+  stripLabel?: string;
   section: CatalogueSectionKey;
   category?: string;
   description?: string;
@@ -283,6 +284,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-05",
     slug: "abhyanga-herbal-oil-massage",
     title: "Abhyanga (Herbal Oil Massage)",
+    stripLabel: "Abhyanga",
     section: "specialised",
     category: "Panchakarma Therapies",
     image: "/images/hero/hero-ayurvedic-oil-therapy.png",
@@ -293,6 +295,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-06",
     slug: "swedana-herbal-steam-therapy",
     title: "Swedana (Herbal Steam Therapy)",
+    stripLabel: "Swedana",
     section: "specialised",
     category: "Panchakarma Therapies",
     image: "/images/background-section.png",
@@ -303,6 +306,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-07",
     slug: "shirodhara-medicinal-oil-pouring",
     title: "Shirodhara (Medicinal Oil Pouring)",
+    stripLabel: "Shirodhara",
     section: "specialised",
     category: "Panchakarma Therapies",
     image: "/images/panchakarma-square.png",
@@ -313,6 +317,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-08",
     slug: "pizhichil-oil-bath-therapy",
     title: "Pizhichil (Oil Bath Therapy)",
+    stripLabel: "Pizhichil",
     section: "specialised",
     category: "Panchakarma Therapies",
     image: "/images/hero/hero-ayurvedic-oil-therapy.png",
@@ -323,6 +328,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-09",
     slug: "kati-basti-back-therapy",
     title: "Kati Basti (Back Therapy)",
+    stripLabel: "Kati Basti",
     section: "specialised",
     category: "Panchakarma Therapies",
     image: "/images/panchakarma-square.png",
@@ -333,6 +339,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-10",
     slug: "janu-basti-knee-therapy",
     title: "Janu Basti (Knee Therapy)",
+    stripLabel: "Janu Basti",
     section: "specialised",
     category: "Panchakarma Therapies",
     image: "/images/panchakarma-square.png",
@@ -343,6 +350,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-11",
     slug: "greeva-basti-neck-therapy",
     title: "Greeva Basti (Neck Therapy)",
+    stripLabel: "Greeva Basti",
     section: "specialised",
     category: "Panchakarma Therapies",
     image: "/images/panchakarma-square.png",
@@ -355,6 +363,7 @@ export const SPECIALISED_THERAPIES: readonly CatalogueTreatment[] = [
     id: "specialised-12",
     slug: "full-body-massage",
     title: "Full Body Massage (Relaxation & Rejuvenation)",
+    stripLabel: "Full Body Massage",
     section: "specialised",
     category: "Other Wellness Services",
     image: "/images/hero/hero-ayurvedic-oil-therapy.png",
@@ -413,3 +422,22 @@ export function getCatalogueTreatmentBySlug(
 ): CatalogueTreatment | undefined {
   return ALL_CATALOGUE_TREATMENTS.find((item) => item.slug === slug);
 }
+
+export interface TreatmentStripItem {
+  id: string;
+  name: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
+  href: string;
+}
+
+export const TREATMENT_CATEGORY_STRIP_ITEMS: readonly TreatmentStripItem[] =
+  ALL_CATALOGUE_TREATMENTS.map((item) => ({
+    id: item.id,
+    name: item.stripLabel ?? item.title,
+    image: item.image,
+    imageAlt: item.imageAlt,
+    imagePosition: item.imagePosition,
+    href: `/treatments/${item.slug}`,
+  }));
