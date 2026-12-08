@@ -8,6 +8,9 @@ export interface TreatmentItem {
   image: string;
   imageAlt: string;
   imagePosition?: string;
+  href?: string;
+  ctaLabel?: string;
+  hasDetailPage?: boolean;
 }
 
 export const CLINIC_WHATSAPP_NUMBER = "919448039840";
@@ -28,9 +31,11 @@ export const TREATMENTS: readonly TreatmentItem[] = [
       "Personalized following an attentive consultation with our Parambara Vaidyar",
       "Compassionate follow-up guidance to support balance beyond the treatment room",
     ],
-    image: "/images/panchakarma-square.png",
-    imageAlt: "Traditional Ayurvedic warm medicated oil therapy in a soothing treatment setting",
-    imagePosition: "50% 50%",
+    image: "/images/panchakarma-treatment.png",
+    imageAlt: "Traditional Kerala Ayurvedic Panchakarma wooden dhara table with brass oil vessel overlooking palm-lined backwaters",
+    imagePosition: "55% 50%",
+    href: "/treatments",
+    ctaLabel: "View Treatments",
   },
   {
     slug: "herbal-medicines",
@@ -47,9 +52,12 @@ export const TREATMENTS: readonly TreatmentItem[] = [
       "Guided by generations of traditional Kerala Ayurvedic wisdom",
       "Aligned with practical guidance suited to your daily well-being",
     ],
-    image: "/images/preparations-square.png",
-    imageAlt: "Fresh Ayurvedic herbs, roots, and barks prepared with a traditional stone mortar and pestle",
-    imagePosition: "50% 50%",
+    image: "/images/herbal-medicines.jpg",
+    imageAlt: "Ayurvedic practitioner grinding fresh herbs in a traditional stone mortar surrounded by roots, seeds, turmeric, and medicated oil bottles",
+    imagePosition: "50% 45%",
+    href: "/treatments",
+    ctaLabel: "View Treatments",
+    hasDetailPage: false,
   },
   {
     slug: "consultations",
@@ -66,9 +74,11 @@ export const TREATMENTS: readonly TreatmentItem[] = [
       "Individualized care plan combining therapies, herbs, and lifestyle guidance",
       "Compassionate ongoing follow-up to support sustainable balance",
     ],
-    image: "/images/personal-consultation.png",
-    imageAlt: "Experienced Ayurvedic Vaidyar conducting a personal pulse and health consultation",
-    imagePosition: "50% 22%",
+    image: "/images/Treatments/swasthya-chikitsa.jpg",
+    imageAlt: "Experienced Ayurvedic practitioner conducting a personal pulse consultation",
+    imagePosition: "50% 35%",
+    href: "/treatments",
+    ctaLabel: "View Treatments",
   },
   {
     slug: "rejuvenation",
@@ -85,14 +95,18 @@ export const TREATMENTS: readonly TreatmentItem[] = [
       "Personalized guidance suited to your condition and way of life",
       "Rooted in authentic traditions passed down through generations",
     ],
-    image: "/images/12_treatment_room_mockup.png",
-    imageAlt: "Serene Ayurvedic treatment room with traditional brass vessel and herbal poultice",
-    imagePosition: "50% 50%",
+    image: "/images/wellness-rejuvenation.png",
+    imageAlt: "Serene sage-green Ayurvedic wellness and rejuvenation treatment space with warm wooden tray and botanical accents",
+    imagePosition: "55% 50%",
+    href: "/treatments",
+    ctaLabel: "View Treatments",
   },
 ] as const;
 
 export function getTreatmentBySlug(slug: string): TreatmentItem | undefined {
-  return TREATMENTS.find((item) => item.slug === slug);
+  return TREATMENTS.find(
+    (item) => item.slug === slug && item.hasDetailPage !== false
+  );
 }
 
 export function getTreatmentWhatsAppUrl(treatmentTitle: string): string {

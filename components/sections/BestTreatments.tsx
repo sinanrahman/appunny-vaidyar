@@ -134,7 +134,7 @@ export default function BestTreatments() {
           {TREATMENTS.map((treatment) => (
             <article key={treatment.slug} className={styles.cardSlot}>
               <Link
-                href={`/treatments/${treatment.slug}`}
+                href={treatment.href ?? `/treatments/${treatment.slug}`}
                 className="group h-full flex flex-col rounded-2xl overflow-hidden bg-white border border-[#056839]/12 shadow-[0_6px_22px_rgba(5,104,57,0.04)] hover:shadow-[0_12px_32px_rgba(5,104,57,0.09)] hover:border-[#056839]/30 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#056839] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F3E8]"
               >
                 <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#EAE5D3]">
@@ -158,7 +158,7 @@ export default function BestTreatments() {
 
                   <div className="pt-3 border-t border-[#8F692D]/18 flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 font-secondary text-[0.9rem] font-medium text-[#056839] group-hover:text-[#8F692D] transition-colors">
-                      <span>View Details</span>
+                      <span>{treatment.ctaLabel ?? "View Details"}</span>
                       <ArrowRight
                         className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
                         aria-hidden="true"

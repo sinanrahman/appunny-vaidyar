@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Check, MessageCircle } from "lucide-react";
 import {
   TREATMENTS,
@@ -14,7 +14,9 @@ import {
 } from "@/lib/treatments-catalogue";
 
 export function generateStaticParams() {
-  const coreSlugs = TREATMENTS.map((treatment) => ({ slug: treatment.slug }));
+  const coreSlugs = TREATMENTS.filter(
+    (treatment) => treatment.hasDetailPage !== false
+  ).map((treatment) => ({ slug: treatment.slug }));
   const catalogueSlugs = ALL_CATALOGUE_TREATMENTS.map((treatment) => ({
     slug: treatment.slug,
   }));
@@ -56,6 +58,11 @@ export default async function TreatmentDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const matchedCore = TREATMENTS.find((item) => item.slug === slug);
+  if (matchedCore && matchedCore.hasDetailPage === false) {
+    redirect("/treatments");
+  }
+
   const coreTreatment = getTreatmentBySlug(slug);
 
   if (coreTreatment) {
@@ -85,7 +92,9 @@ export default async function TreatmentDetailPage({
                   priority
                   sizes="(max-width: 1023px) 100vw, 42vw"
                   className="object-cover"
-                  style={{ objectPosition: coreTreatment.imagePosition ?? "50% 50%" }}
+                  style={{
+                    objectPosition: coreTreatment.imagePosition ?? "50% 50%",
+                  }}
                 />
               </div>
             </div>

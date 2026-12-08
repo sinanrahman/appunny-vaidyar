@@ -17,6 +17,15 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/treatments/herbal-medicines",
+        destination: "/treatments",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

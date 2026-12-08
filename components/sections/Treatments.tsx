@@ -10,26 +10,30 @@ const services = [
   {
     title: "Panchakarma Treatments",
     desc: "Authentic detoxification and purification therapies to restore balance.",
-    img: "/images/05_brand_poster_wellness.png",
-    slug: "panchakarma",
+    img: "/images/panchakarma-treatment.png",
+    href: "/treatments",
+    cta: "View Treatments",
   },
   {
     title: "Herbal Medicines",
     desc: "Natural preparations tailored to support your unique constitution.",
-    img: "/images/06_brand_poster_herbs.png",
-    slug: "herbal-medicines",
+    img: "/images/herbal-medicines.jpg",
+    href: "/treatments",
+    cta: "View Treatments",
   },
   {
     title: "Ayurvedic Consultations",
     desc: "In-depth health assessment by our experienced Parambara Vaidyar.",
     img: "/images/07_brand_poster_ayurveda.png",
-    slug: "consultations",
+    href: "/treatments",
+    cta: "View Treatments",
   },
   {
     title: "Wellness & Rejuvenation",
     desc: "Therapies to renew vitality, relieve stress and promote longevity.",
-    img: "/images/12_treatment_room_mockup.png",
-    slug: "rejuvenation",
+    img: "/images/wellness-rejuvenation.png",
+    href: "/treatments",
+    cta: "View Treatments",
   },
 ];
 
@@ -42,7 +46,7 @@ export default function Treatments() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
           {services.map((service, index) => (
             <Link
-              href={`/treatments/${service.slug}`}
+              href={service.href}
               key={index}
               className="group block relative w-full aspect-[4/5] md:aspect-square overflow-hidden rounded-2xl bg-warm/50"
             >
@@ -59,7 +63,7 @@ export default function Treatments() {
                   <p className="text-warm/80 type-body mb-6">{service.desc}</p>
 
                   <div className="inline-flex items-center text-warm font-secondary font-medium tracking-wide">
-                    <span>View Treatment</span>
+                    <span>{service.cta}</span>
                     <ArrowRight className="ml-2 w-5 h-5 transition-transform duration-300 group-hover:translate-x-2" />
                   </div>
                 </div>

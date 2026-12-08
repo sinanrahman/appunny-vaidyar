@@ -9,6 +9,7 @@ import GoogleTestimonials from "@/components/sections/GoogleTestimonials";
 import PatientTestimonials from "@/components/sections/PatientTestimonials";
 
 import JournalPreview from "@/components/sections/JournalPreview";
+import FaqPreview from "@/components/sections/FaqPreview";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <GoogleTestimonials />
       <PatientTestimonials />
       <JournalPreview />
+      <FaqPreview />
     </>
   );
 }

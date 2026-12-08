@@ -17,6 +17,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Treatments", href: "/treatments" },
   { label: "About Us", href: "/about" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 

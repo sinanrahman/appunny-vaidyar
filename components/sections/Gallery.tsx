@@ -14,7 +14,7 @@ const images = [
   { src: "/images/08_reception_mockup.png", caption: "Reception" },
   { src: "/images/12_treatment_room_mockup.png", caption: "Treatment Room" },
   { src: "/images/10_product_packaging_mockup.png", caption: "Herbal Pharmacy" },
-  { src: "/images/14_tote_bag_mockup.png", caption: "Relaxation Space" },
+  { src: "/images/Relaxation.png", caption: "Relaxation Space" },
   { src: "/images/15_stationery_mockup.png", caption: "Preparation" },
 ];
 

@@ -15,7 +15,7 @@ import styles from "./TreatmentCatalogue.module.css";
 
 interface CatalogueCarouselSectionProps {
   sectionId: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle: string;
   items: readonly CatalogueTreatment[];
@@ -70,9 +70,11 @@ function CatalogueCarouselSection({
       {/* Section Header & Independent Arrow Controls */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 md:mb-6">
         <div className="max-w-[600px]">
-          <p className="font-secondary text-[11px] uppercase tracking-[0.12em] font-semibold text-[#8F692D] mb-1">
-            {eyebrow}
-          </p>
+          {eyebrow && (
+            <p className="font-secondary text-[11px] uppercase tracking-[0.12em] font-semibold text-[#8F692D] mb-1">
+              {eyebrow}
+            </p>
+          )}
           <h2
             id={sectionId}
             className="font-primary text-[clamp(1.3rem,2vw,1.7rem)] leading-[1.18] tracking-[-0.02em] font-medium text-[#056839] mb-1"
@@ -181,24 +183,17 @@ function CatalogueCarouselSection({
 export default function TreatmentCatalogue() {
   return (
     <div className={styles.pageWrapper}>
-      <div className="max-w-[var(--content-max)] mx-auto">
+      <div className="max-w-[var(--content-max)] mx-auto text-center">
         {/* Minimal Catalogue Header */}
         <header className="pb-6 md:pb-8 mb-8 md:mb-10 border-b border-[#056839]/12">
-          <p className="font-secondary text-[11px] uppercase tracking-[0.14em] font-semibold text-[#8F692D] mb-1.5">
-            Appunni Vaidyar Parvathy
-          </p>
           <h1 className="font-primary text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.025em] font-medium text-[#056839] mb-2">
             Treatments &amp; Therapies
           </h1>
-          <p className="font-secondary text-[0.9375rem] md:text-[1rem] leading-[1.55] text-[#24362B]/78 max-w-[56ch]">
-            Browse our traditional Ayurvedic treatment programs and specialised wellness services.
-          </p>
         </header>
 
         <div className="space-y-10 md:space-y-12">
           <CatalogueCarouselSection
             sectionId="ayurvedic-treatment-programs"
-            eyebrow="Section 01"
             title="AYURVEDIC TREATMENT PROGRAMS"
             subtitle="Explore our traditional Ayurvedic treatment programs and wellness therapies."
             items={TREATMENT_PROGRAMS}
@@ -206,7 +201,6 @@ export default function TreatmentCatalogue() {
 
           <CatalogueCarouselSection
             sectionId="specialised-treatments-therapies"
-            eyebrow="Section 02"
             title="SPECIALISED TREATMENTS & THERAPIES"
             subtitle="Discover specialised therapies and wellness services offered at Appunni Vaidyar Parvathy."
             items={SPECIALISED_THERAPIES}
