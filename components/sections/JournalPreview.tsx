@@ -30,11 +30,8 @@ export default function JournalPreview() {
   return (
     <Section className="bg-warm">
       <div className="max-w-[var(--content-max)] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10 gap-3 md:gap-6">
+        <div className="mb-8 md:mb-10">
           <Heading level={2}>From Our Healing Tradition.</Heading>
-          <Link href="/journal" className="font-secondary text-sm md:text-[0.95rem] font-medium hover:opacity-70 transition-opacity">
-            View All Articles
-          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

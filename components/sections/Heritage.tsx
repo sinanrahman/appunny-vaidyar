@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Section from "../ui/Section";
 import Heading from "../ui/Heading";
-import Button from "../ui/Button";
 
 // Hidden stats until actual data is provided by the client
 const stats = [
@@ -49,10 +48,7 @@ export default function Heritage() {
             </div>
             <div>
               <h3 className="type-subtitle text-warm mb-1">Prem Kumar P V</h3>
-              <p className="type-label text-warm/70 mb-4">Parambara Vaidyar</p>
-              <Button href="/practitioner" variant="outline" size="md" className="border-warm text-warm hover:bg-warm hover:text-black">
-                Read Practitioner Profile
-              </Button>
+              <p className="type-label text-warm/70">Parambara Vaidyar</p>
             </div>
           </div>
         </div>
