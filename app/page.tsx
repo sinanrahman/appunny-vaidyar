@@ -4,7 +4,6 @@ import StoryWrapper from "@/components/sections/StoryWrapper";
 import BestTreatments from "@/components/sections/BestTreatments";
 import Approach from "@/components/sections/Approach";
 
-import Gallery from "@/components/sections/Gallery";
 import GoogleTestimonials from "@/components/sections/GoogleTestimonials";
 import PatientTestimonials from "@/components/sections/PatientTestimonials";
 
@@ -21,7 +20,6 @@ export default function Home() {
         <Approach />
       </StoryWrapper>
 
-      <Gallery />
       <GoogleTestimonials />
       <PatientTestimonials />
       <JournalPreview />

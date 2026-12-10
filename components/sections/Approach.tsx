@@ -6,8 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Section from "../ui/Section";
 import Heading from "../ui/Heading";
-import ApproachStone from "../animations/ApproachStone";
-import styles from "../animations/ApproachStone.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,10 +76,8 @@ export default function Approach() {
   }, []);
 
   return (
-    <Section ref={containerRef} className={`relative !py-0 w-full ${styles.approachSection}`}>
-      <ApproachStone approachRef={containerRef} />
-
-      <div className={`max-w-[var(--content-max)] mx-auto flex flex-col md:flex-row w-full h-full relative ${styles.approachContent}`}>
+    <Section ref={containerRef} className="relative !py-0 w-full overflow-hidden">
+      <div className="max-w-[var(--content-max)] mx-auto flex flex-col md:flex-row w-full h-full relative">
 
         {/* Left Column - Sticky on Desktop */}
         <div
@@ -111,7 +107,7 @@ export default function Approach() {
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
               </div>
-              <div className={index === 3 ? styles.followUpContent : ""}>
+              <div>
                 <Heading level={4} className="mb-1.5 md:mb-2">{feature.title}</Heading>
                 <p className="type-body text-black/70">{feature.desc}</p>
               </div>
